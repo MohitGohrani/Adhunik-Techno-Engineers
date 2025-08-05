@@ -1,0 +1,79 @@
+{% load static %}
+     <!-- Testimonial Start -->
+    <div class="container-fluid py-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="section-title text-center position-relative pb-3 mb-4 mx-auto" style="max-width: 600px;">
+                <h5 class="fw-bold text-primary text-uppercase">{{homeheadings_con.testimonial_topline}}</h5>
+                <h1 class="mb-0">{{homeheadings_con.testimonial_heading}}</h1>
+            </div>
+            <div class="owl-carousel testimonial-carousel wow fadeInUp" data-wow-delay="0.6s">
+
+                <!-- Testimonial 1 -->
+                 {% for tc in testimonial_con %}
+                <div class="testimonial-item bg-light my-4">
+                    <div class="d-flex align-items-center border-bottom pt-5 pb-4 px-5">
+                        <img class="img-fluid rounded" src="{{tc.Testimonial_image.url}}"
+                            style="width: 60px; height: 60px;" alt="client">
+                        <div class="ps-4">
+                            <h4 class="text-primary mb-1">{{tc.Testimonial_author}}</h4>
+                            <small class="text-uppercase">{{tc.Testimonial_profession}}</small>
+                        </div>
+                    </div>
+                    <div class="pt-4 pb-5 px-5">
+                        {{tc.Testimonial_quote}}
+                    </div>
+                </div>
+                  {% endfor %}
+                <!-- Testimonial 2 -->
+                <!-- <div class="testimonial-item bg-light my-4">
+                    <div class="d-flex align-items-center border-bottom pt-5 pb-4 px-5">
+                        <img class="img-fluid rounded" src="{% static 'img/testiminial_logo.webp' %}"
+                            style="width: 60px; height: 60px;" alt="client">
+                        <div class="ps-4">
+                            <h4 class="text-primary mb-1">Mrs. Anjali Mehta</h4>
+                            <small class="text-uppercase">Architect, Mahima Group</small>
+                        </div>
+                    </div>
+                    <div class="pt-4 pb-5 px-5">
+                        We’ve collaborated with ATE on multiple residential and commercial projects. Their MEP
+                        expertise, particularly in HVAC and electrical systems, is outstanding.
+                    </div>
+                </div> -->
+
+                <!-- Testimonial 3 -->
+                <!-- <div class="testimonial-item bg-light my-4">
+                    <div class="d-flex align-items-center border-bottom pt-5 pb-4 px-5">
+                        <img class="img-fluid rounded" src="{% static 'img/testiminial_logo.webp' %}"
+                            style="width: 60px; height: 60px;" alt="client">
+                        <div class="ps-4">
+                            <h4 class="text-primary mb-1">Mr. Nitin Sharma</h4>
+                            <small class="text-uppercase">Director, Empyreal Hotels</small>
+                        </div>
+                    </div>
+                    <div class="pt-4 pb-5 px-5">
+                        From planning to execution, ATE provided complete end-to-end services for our luxury hotel in
+                        Jaipur. Their civil and fire alarm solutions were top-notch.
+                    </div>
+                </div> -->
+
+                <!-- Testimonial 4 -->
+                <!-- <div class="testimonial-item bg-light my-4">
+                    <div class="d-flex align-items-center border-bottom pt-5 pb-4 px-5">
+                        <img class="img-fluid rounded" src="{% static 'img/testiminial_logo.webp' %}"
+                            style="width: 60px; height: 60px;" alt="client">
+                        <div class="ps-4">
+                            <h4 class="text-primary mb-1">Mr. Arvind Khanna</h4>
+                            <small class="text-uppercase">Facility Head, Suncity Projects</small>
+                        </div>
+                    </div>
+                    <div class="pt-4 pb-5 px-5">
+                        ATE has been a trusted partner for our ongoing township projects. Their team is skilled,
+                        responsive, and extremely reliable for large-scale engineering tasks.
+                    </div>
+                </div> -->
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonial End -->

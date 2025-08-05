@@ -1,0 +1,147 @@
+{% load static %}
+ <div class="container">
+  <div class="section-title text-center position-relative pb-3 mb-5">
+    <h5 class="fw-bold text-primary text-uppercase">{{homeheadings_con.completedprojects_topline}}</h5>
+    <h1 class="mb-0">{{homeheadings_con.completedprojects_heading}}</h1>
+  </div>
+</div>
+
+
+<div class="container mt-5">
+  <div class="owl-carousel owl-theme">
+
+    <!-- Card 1 -->
+    {% for cpc in completedproject_con %}
+  <div class="item">
+    <div class="card custom-card shadow h-100">
+      <img src="{{ cpc.CompletedProject_projectimage.url }}" class="card-img-top" alt="{{ cpc.CompletedProject_projectname }}">
+      <div class="card-body">
+        <h5 class="card-title">{{ cpc.CompletedProject_projectname }}</h5>
+        <p class="card-text">{{ cpc.CompletedProject_address }}</p>
+
+        <!-- Always show key1 and key2 badges -->
+        <span class="badge bg-primary">
+          <i class="fa fa-tint text-white"></i> {{ cpc.CompletedProject_key1 }}
+        </span>
+        <span class="badge bg-danger">
+          <i class="fa fa-fire-extinguisher text-white"></i> {{ cpc.CompletedProject_key2 }}
+        </span>
+
+        <!-- Only show key3 badge on 6th and 9th items -->
+        {% if forloop.counter == 6 or forloop.counter == 9 %}
+          <span class="badge bg-info text-dark">
+            <i class="fa fa-shower text-dark"></i> {{ cpc.CompletedProject_key3 }}
+          </span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endfor %}
+    <!-- Card 2 -->
+    <!-- <div class="item">
+      <div class="card custom-card shadow h-100">
+      <div class="card project-card h-100">
+        <img src="{% static 'img/Court_Yard_by_Marriott.jpg' %}" class="card-img-top" alt="Court Yard by Marriott">
+        <div class="card-body">
+          <h5 class="card-title">Court Yard by Marriott</h5>
+          <p class="card-text">Nagawara, Bangalore</p>
+          <span class="badge bg-primary"><i class="fa fa-tint text-white"></i> Plumbing</span>
+          <span class="badge bg-danger"><i class="fa fa-fire-extinguisher text-white"></i> Fire Fighting</span>
+        </div>
+      </div>
+      </div>
+      </div>
+   
+    Card 3 -->
+    <!-- <div class="item">
+      <div class="card custom-card shadow h-100">
+        <img src="{% static 'img/Double_Tree_by_Hilton.webp' %}" class="card-img-top" alt="Double Tree by Hilton">
+        <div class="card-body">
+          <h5 class="card-title">Double Tree by Hilton</h5>
+          <p class="card-text">Panaji, Goa</p>
+          <span class="badge bg-primary"><i class="fa fa-tint text-white"></i> Plumbing</span>
+          <span class="badge bg-danger"><i class="fa fa-fire-extinguisher text-white"></i> Fire Fighting</span>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- Card 4 -->
+    <!-- <div class="item">
+      <div class="card custom-card shadow h-100">
+        <img src="{% static 'img/Hotel_Taj_Amer_Jaipur.jpg' %}" class="card-img-top" alt="Hotel Taj Amer Jaipur">
+        <div class="card-body">
+          <h5 class="card-title">Hotel Taj Amer Jaipur</h5>
+          <p class="card-text">By Kanha Hotels & Spa Pvt. Ltd.</p>
+          <span class="badge bg-primary"><i class="fa fa-tint text-white"></i> Plumbing</span>
+          <span class="badge bg-danger"><i class="fa fa-fire-extinguisher text-white"></i> Fire Fighting</span>
+        </div>
+      </div>
+    </div>
+
+  <div class="item">
+      <div class="card custom-card shadow h-100">
+      <img src="{% static 'img/Goldfinch_Resorts.jpg' %}" class="card-img-top" alt="Goldfinch Resorts">
+      <div class="card-body">
+        <h5 class="card-title">Goldfinch Resorts</h5>
+        <p class="card-text">Double Tree by Hilton, Panaji, Goa</p>
+        <span class="badge bg-primary"><i class="fa fa-tint text-white"></i> Plumbing</span>
+        <span class="badge bg-danger"><i class="fa fa-fire-extinguisher text-white"></i> Fire Fighting</span>
+      </div>
+    </div>
+  </div>
+
+    <div class="item">
+      <div class="card custom-card shadow h-100">
+      <img src="{% static 'img/Fairfield_Marriott_Jodhpur.jpg' %}" class="card-img-top" alt="Fairfield Marriott Jodhpur">
+      <div class="card-body">
+        <h5 class="card-title">Hotel Fairfield by Marriott</h5>
+        <p class="card-text">Jodhpur</p>
+        <span class="badge bg-primary"><i class="fa fa-tint text-white"></i> Plumbing</span>
+        <span class="badge bg-danger"><i class="fa fa-fire-extinguisher text-white"></i> Fire Fighting</span>
+        <span class="badge bg-info text-dark"><i class="fa fa-shower text-dark"></i> Sanitary</span>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- Card 3: J.S.K Hotels (Ramada) -->
+  <!-- <div class="item">
+      <div class="card custom-card shadow h-100">
+      <img src="{% static 'img/Ramada_JSK_Jaipur.jpg' %}" class="card-img-top" alt="JSK Ramada Jaipur">
+      <div class="card-body">
+        <h5 class="card-title">J.S.K Hotels (Ramada)</h5>
+        <p class="card-text">Jaipur</p>
+        <span class="badge bg-primary"><i class="fa fa-tint text-white"></i> Plumbing</span>
+        <span class="badge bg-danger"><i class="fa fa-fire-extinguisher text-white"></i> Fire Fighting</span>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- Card 4: The Oberoi Hotel -->
+  <!-- <div class="item " >
+      <div class="card custom-card shadow h-100">
+      <img src="{% static 'img/Oberoi_Hotel_New_Delhi.webp' %}" class="card-img-top" alt="The Oberoi Hotel New Delhi">
+      <div class="card-body">
+        <h5 class="card-title">The Oberoi Hotel</h5>
+        <p class="card-text">New Delhi</p>
+        <span class="badge bg-primary"><i class="fa fa-tint text-white"></i> Plumbing</span>
+        <span class="badge bg-danger"><i class="fa fa-fire-extinguisher text-white"></i> Fire Fighting</span>
+      </div>
+    </div>
+  </div>
+ 
+
+   <div class="item">
+      <div class="card custom-card shadow h-100">
+      <img src="{% static 'img/Park_Inn_Suites_Bangalore.avif' %}" class="card-img-top" alt="Park Inn Suites Bangalore">
+      <div class="card-body">
+        <h5 class="card-title">Park Inn Suites</h5>
+        <p class="card-text">Bangalore</p>
+        <span class="badge bg-primary"><i class="fa fa-tint text-white"></i> Plumbing</span>
+        <span class="badge bg-info text-dark"><i class="fa fa-shower text-dark"></i> Sanitary</span>
+        <span class="badge bg-danger"><i class="fa fa-fire-extinguisher text-white"></i> Fire Fighting</span>
+      </div>
+    </div>
+  </div> -->
+
+  </div>
+</div>

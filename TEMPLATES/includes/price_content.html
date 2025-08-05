@@ -1,0 +1,112 @@
+{% load static %}
+<!-- Pricing Plan Start -->
+<div class="container-fluid py-5 bg-light wow fadeInUp" data-wow-delay="0.1s">
+  <div class="container py-5">
+    <div class="section-title text-center position-relative pb-3 mb-5 mx-auto" style="max-width: 600px;">
+      <h5 class="fw-bold text-primary text-uppercase">{{homeheadings_con.engagementmodels_topline}}</h5>
+      <h1 class="mb-0">{{homeheadings_con.engagementmodels_heading}}</h1>
+    </div>
+
+    <div class="row g-4">
+      <!-- Card Template Start -->
+      {% for pc in price_con %}
+      <div class="col-lg-4 d-flex">
+        <div class="bg-white rounded shadow-sm h-100 d-flex flex-column px-4 pt-4 pb-5 hover-shadow transition">
+          <div class="border-bottom pb-3 mb-4">
+            <h4 class="text-primary mb-1">{{pc.heading}}</h4>
+            <small class="text-uppercase text-muted">{{pc.subheading}}</small>
+          </div>
+
+          <ul class="list-unstyled flex-grow-1">
+              {% if pc.point1 %}
+            <li class="mb-3 d-flex align-items-start">
+              <i class="fa fa-check text-primary me-2 mt-1"></i>
+              <span>{{pc.point1}}</span>
+            </li>
+              {% endif %}
+                            {% if pc.point2 %}
+
+            <li class="mb-3 d-flex align-items-start">
+              <i class="fa fa-check text-primary me-2 mt-1"></i>
+              <span>{{pc.point2}}</span>
+            </li>
+             {% endif %}
+                              {% if pc.point3 %}
+            <li class="mb-3 d-flex align-items-start">
+              <i class="fa fa-check text-primary me-2 mt-1"></i>
+              <span>{{pc.point3}}</span>
+            </li>
+            {% endif %}       
+
+                             {% if pc.point4 %}
+            <li class="mb-3 d-flex align-items-start">
+              <i class="fa fa-check text-primary me-2 mt-1"></i>
+              <span>{{pc.point4}}</span>
+            </li>
+            {% endif %}
+          </ul>
+
+          <a href="{% url 'contacts' %}"class="btn btn-primary mt-auto px-4">{{pc.button_text}}</a>
+        </div>
+      </div>
+      {% endfor %}
+
+      <!-- Middle Card -->
+      <!-- <div class="col-lg-4 d-flex">
+        <div class="bg-white rounded shadow-lg h-100 d-flex flex-column px-4 pt-4 pb-5 border border-primary hover-shadow transition">
+          <div class="border-bottom pb-3 mb-4">
+            <h4 class="text-primary mb-1">Turnkey Solution</h4>
+            <small class="text-uppercase text-muted">For Medium to Large Projects</small>
+          </div>
+          <ul class="list-unstyled flex-grow-1">
+            <li class="mb-3 d-flex align-items-start">
+              <i class="fa fa-check text-primary me-2 mt-1"></i>
+              <span>MEP + Civil Execution</span>
+            </li>
+            <li class="mb-3 d-flex align-items-start">
+              <i class="fa fa-check text-primary me-2 mt-1"></i>
+              <span>Project Coordination</span>
+            </li>
+            <li class="mb-3 d-flex align-items-start">
+              <i class="fa fa-check text-primary me-2 mt-1"></i> -->
+            <!-- <span>{{pc.point3}}</span> -->
+            <!-- </li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary mt-auto px-4">Contact Us</a>
+        </div>
+      </div> -->
+
+      <!-- EPC Card -->
+      <!-- <div class="col-lg-4 d-flex">
+        <div class="bg-white rounded shadow-sm h-100 d-flex flex-column px-4 pt-4 pb-5 hover-shadow transition">
+          <div class="border-bottom pb-3 mb-4">
+            <h4 class="text-primary mb-1">Comprehensive EPC</h4>
+            <small class="text-uppercase text-muted">Engineering • Procurement • Construction</small>
+          </div>
+          <ul class="list-unstyled flex-grow-1">
+            <li class="mb-3 d-flex align-items-start">
+              <i class="fa fa-check text-primary me-2 mt-1"></i>
+              <span>Complete Turnkey Management</span>
+            </li>
+            <li class="mb-3 d-flex align-items-start">
+              <i class="fa fa-check text-primary me-2 mt-1"></i>
+              <span>Multi-Site Execution</span>
+            </li>
+            <li class="mb-3 d-flex align-items-start">
+              <i class="fa fa-check text-primary me-2 mt-1"></i> -->
+              <!-- <span>{{pc.point3}}</span> -->
+            <!-- </li> -->
+            <!-- <li class="mb-3 d-flex align-items-start">
+              <i class="fa fa-check text-primary me-2 mt-1"></i> -->
+              <!-- <span>{{pc.point4}}</span> -->
+            <!-- </li>
+          </ul>
+          <a href="#contact" class="btn btn-primary mt-auto px-4">Contact Us</a>
+        </div>
+      </div> --> 
+    </div>
+  </div>
+</div>
+
+
+    <!-- Pricing Plan End -->

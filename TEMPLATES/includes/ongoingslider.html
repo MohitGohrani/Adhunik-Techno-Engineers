@@ -1,0 +1,96 @@
+{% load static %}
+<!-- ongoing hotel slider  -->
+     <div class="container">
+  <div class="section-title text-center position-relative pb-3 mb-5">
+    <h5 class="fw-bold text-primary text-uppercase">{{homeheadings_con.ongoingprojects_topline}}</h5>
+    <h1 class="mb-0">{{homeheadings_con.ongoingprojects_heading}}</h1>
+  </div>
+</div>
+
+<div class="container">
+  <div class="owl-carousel owl-theme">
+
+    <!-- Card 1 -->
+    {% for oc in ongoingproject_con %}
+  <div class="item">
+    <div class="card custom-card shadow h-100">
+      {% if oc.OngoingProject_projectimage and oc.OngoingProject_projectimage.url %}
+        <img src="{{ oc.OngoingProject_projectimage.url }}" alt="Project Image">
+      {% else %}
+        <p>No image available</p>
+      {% endif %}
+
+      <div class="card-body">
+        <h5 class="card-title">{{ oc.OngoingProject_projectname }}</h5>
+        <p class="card-text">{{ oc.OngoingProject_address }}</p>
+
+        <!-- Always show first two badges -->
+        <span class="badge bg-primary mb-1"><i class="fa fa-tint"></i> {{ oc.OngoingProject_key1 }}</span>
+        <span class="badge bg-danger mb-1"><i class="fa fa-fire-extinguisher"></i> {{ oc.OngoingProject_key2 }}</span>
+
+        <!-- Only show HVAC and Electrical in the last card -->
+        {% if forloop.last %}
+          <span class="badge bg-warning text-dark mb-1"><i class="fa fa-snowflake"></i> {{ oc.OngoingProject_key3 }}</span>
+          <span class="badge bg-success"><i class="fa fa-bolt"></i> {{ oc.OngoingProject_key4 }}</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endfor %}
+
+    <!-- Card 2 -->
+    <!-- <div class="item">
+      <div class="card custom-card shadow h-100">
+        <img src="{% static 'img/ITC_Hotel.jpg' %}" class="card-img-top" alt="Hotel">
+        <div class="card-body">
+          <h5 class="card-title">ITC Puskar</h5>
+          <p class="card-text">Puskar</p>
+          <span class="badge bg-primary"><i class="fa fa-tint"></i> Plumbing</span>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- Card 3 -->
+    <!-- <div class="item">
+      <div class="card custom-card shadow h-100">
+        <img src="{% static 'img/EmpyrealClub&Hotel.webp' %}" class="card-img-top" alt="Hotel">
+        <div class="card-body">
+          <h5 class="card-title">Empyreal Club & Hotel</h5>
+          <p class="card-text">Jaipur (Bardiya Group)</p>
+          <span class="badge bg-primary mb-1"><i class="fa fa-tint"></i> Plumbing</span>
+          <span class="badge bg-danger"><i class="fa fa-fire-extinguisher"></i> Fire Fighting</span>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- Card 4 -->
+    <!-- <div class="item">
+      <div class="card custom-card shadow h-100">
+        <img src="{% static 'img/HotelTajVivanta.jpg' %}" class="card-img-top" alt="Hotel">
+        <div class="card-body">
+          <h5 class="card-title">Hotel Taj Vivanta</h5>
+          <p class="card-text">Jaipur</p>
+          <span class="badge bg-primary mb-1"><i class="fa fa-tint"></i> Plumbing</span>
+          <span class="badge bg-danger"><i class="fa fa-fire-extinguisher"></i> Fire Fighting</span>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- <div class="item">
+      <div class="card custom-card shadow h-100">
+        <img src="{% static 'img/HotelTajVivanta.jpg' %}" class="card-img-top" alt="Hotel">
+        <div class="card-body">
+          <h5 class="card-title">Hotel Taj Vivanta</h5>
+          <p class="card-text">Jaipur</p>
+          <span class="badge bg-primary mb-1"><i class="fa fa-tint"></i> Plumbing</span>
+          <span class="badge bg-danger"><i class="fa fa-fire-extinguisher"></i> Fire Fighting</span>
+        </div>
+      </div>
+    </div> -->
+
+
+  </div>
+</div>
+
+
+<!-- completed -->

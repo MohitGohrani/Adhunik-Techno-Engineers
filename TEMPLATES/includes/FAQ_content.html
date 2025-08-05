@@ -1,0 +1,157 @@
+{% load static %}
+<div class="faq-section py-5 ">
+  <div class="container">
+    <div class="row align-items-start">
+      
+      <!-- FAQ Section -->
+
+      <div class="col-lg-6 mb-4">
+
+        <!-- <div class="section-title mb-3">
+          <h2>Who We Are?</h2>
+          <p class="text-muted">Frequently Asked Questions</p>
+        </div> -->
+          <div class="section-title position-relative pb-3 mb-5">
+                        <h5 class="fw-bold text-primary text-uppercase">{{homeheadings_con.FAQ_topline}}</h5>
+                        <h1 class="mb-0">{{homeheadings_con.FAQ_heading}}</h1>
+                    </div>
+
+        <div class="accordion" id="faqAccordion">
+          <!-- Q1 -->
+           <!-- {% for faq_con in FAQ_con %}
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                {{faq_con.Qus}}
+              </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                {{faq_con.Ans}}
+              </div>
+            </div>
+          </div>
+          {% endfor %} -->
+          {% for faq_con in FAQ_con %}
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="heading{{ forloop.counter }}">
+        <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}" type="button"
+          data-bs-toggle="collapse" 
+          data-bs-target="#collapse{{ forloop.counter }}" 
+          aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+          aria-controls="collapse{{ forloop.counter }}">
+          {{ faq_con.Qus }}
+        </button>
+      </h2>
+      <div id="collapse{{ forloop.counter }}" 
+        class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" 
+        aria-labelledby="heading{{ forloop.counter }}" 
+        data-bs-parent="#faqAccordion">
+        <div class="accordion-body">
+          {{ faq_con.Ans }}
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+          <!-- Q2 -->
+          <!-- <div class="accordion-item">
+            <h2 class="accordion-header" id="headingTwo">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                Which cities do you serve?
+              </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                We’ve completed projects across India including Jaipur, Delhi, Bangalore, Goa, Udaipur, and more.
+              </div>
+            </div>
+          </div> -->
+
+          <!-- Q3 -->
+          <!-- <div class="accordion-item">
+            <h2 class="accordion-header" id="headingThree">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                What industries do you serve?
+              </button>
+            </h2>
+            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Our clients include top hospitality brands, real estate developers, hospitals, educational institutions, and commercial projects.
+              </div>
+            </div>
+          </div> -->
+
+          <!-- Q4 -->
+          <!-- <div class="accordion-item">
+            <h2 class="accordion-header" id="headingFour">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                How experienced is your team?
+              </button>
+            </h2>
+            <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                We have over 20+ years of experience in delivering complex projects with precision, safety, and engineering excellence.
+              </div>
+            </div>
+          </div> -->
+
+          <!-- Q5 -->
+          <!-- <div class="accordion-item">
+            <h2 class="accordion-header" id="headingFive">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive">
+                How can I connect with you?
+              </button>
+            </h2>
+            <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                You can contact us via our contact page, email, or visit our office. We’re happy to discuss your project needs.
+              </div>
+            </div>
+          </div> -->
+        </div>
+      </div>
+
+      <!-- Image Slider Section -->
+<!-- <div class="container my-5">
+  <div class="row"> -->
+     <div class="col-lg-6 rounded border ">
+          <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    {% for fc2 in FAQ_con2 %}
+    <div class="carousel-item {% if forloop.first %} active {% endif %} ">
+      <img src="{{fc2.FAQ_image.url}}" class="d-block w-100 " alt="Image 1">
+    </div>
+    {% endfor %}
+    <!-- <div class="carousel-item">
+      <img src="{% static 'img/ITC_Royal_Gardenia_Hotel.webp' %}" class="d-block w-100" alt="Image 2">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'img/Mansion_Royale.jpg' %}" class="d-block w-100" alt="Image 3">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'img/Oberoi_Hotel_New_Delhi.webp' %}" class="d-block w-100" alt="Image 3">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'img/Hotel_Taj_Amer_Jaipur.jpg' %}" class="d-block w-100" alt="Image 3">
+    </div> -->
+  </div>
+  
+  <!-- Previous and Next Buttons -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+</div>
+  <!-- </div>
+</div> -->
+
+
+    </div>
+
+  </div>
+</div>
